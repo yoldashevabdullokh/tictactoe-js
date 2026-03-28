@@ -1,68 +1,36 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Drag & Drop</title>
-		<link rel="stylesheet" href="style.css" />
-		<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
-	</head>
 
-	<body>
-		<div class="container">
-			<header>
-				<h1>Project Board</h1>
-				<p>Drag tasks between columns to update status</p>
-			</header>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe (X O)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-			<div class="board">
-				<!-- Todo Column -->
-				<div class="column" id="todo" ondragover="allowDrop(event)" ondrop="drop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
-					<div class="column-header">
-						<h2>Todo</h2>
-						<span class="count">3</span>
-					</div>
-					<div class="task-list" id="todo-list">
-						<div class="task-card" draggable="true" ondragstart="drag(event)" id="task-1">
-							<div class="tag design">Design</div>
-							<h3>Create landing page</h3>
-							<p>Sketch out the hero section and features.</p>
-						</div>
-						<div class="task-card" draggable="true" ondragstart="drag(event)" id="task-2">
-							<div class="tag research">Research</div>
-							<h3>User interviews</h3>
-							<p>Talk to 5 potential users about the app.</p>
-						</div>
-					</div>
-				</div>
+<body>
+    <div class="container">
+        <h1>Tic-Tac-Toe</h1>
+        <div id="status">Turn: Player X</div>
 
-				<!-- In Progress Column -->
-				<div class="column" id="doing" ondragover="allowDrop(event)" ondrop="drop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
-					<div class="column-header">
-						<h2>Doing</h2>
-						<span class="count">1</span>
-					</div>
-					<div class="task-list" id="doing-list">
-						<div class="task-card" draggable="true" ondragstart="drag(event)" id="task-3">
-							<div class="tag dev">Development</div>
-							<h3>Auth implementation</h3>
-							<p>Set up Firebase Auth for login/signup.</p>
-						</div>
-					</div>
-				</div>
+        <div class="board" id="board">
+            <div class="cell" onclick="makeMove(0)"></div>
+            <div class="cell" onclick="makeMove(1)"></div>
+            <div class="cell" onclick="makeMove(2)"></div>
+            <div class="cell" onclick="makeMove(3)"></div>
+            <div class="cell" onclick="makeMove(4)"></div>
+            <div class="cell" onclick="makeMove(5)"></div>
+            <div class="cell" onclick="makeMove(6)"></div>
+            <div class="cell" onclick="makeMove(7)"></div>
+            <div class="cell" onclick="makeMove(8)"></div>
+        </div>
 
-				<!-- Done Column -->
-				<div class="column" id="done" ondragover="allowDrop(event)" ondrop="drop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
-					<div class="column-header">
-						<h2>Done</h2>
-						<span class="count">0</span>
-					</div>
-					<div class="task-list" id="done-list">
-						<!-- Successfully completed tasks will go here -->
-					</div>
-				</div>
-			</div>
-		</div>
-		<script src="script.js"></script>
-	</body>
+        <div class="controls">
+            <button id="mode-btn" onclick="toggleMode()">Mode: Player vs Player</button>
+            <button onclick="resetGame()">Reset Game</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
 </html>
